@@ -24,16 +24,17 @@ class DynamicIntArray:
             self._resize(self.capacity * 2)
         self.data[self.size] = value
         self.size += 1
-        def _resize(self, new_capacity):
-            if new_capacity > self.capacity:
-                print(f"⏫ Redimensionando de {self.capacity} para {new_capacity}")
-            else:
-                print(f"⏬ Redimensionando de {self.capacity} para {new_capacity}")
-            new_data = [0] * new_capacity
-            for i in range(self.size):
-                new_data[i] = self.data[i]
-            self.data = new_data
-            self.capacity = new_capacity
+
+    def _resize(self, new_capacity):
+        if new_capacity > self.capacity:
+            print(f"⏫ Redimensionando de {self.capacity} para {new_capacity}")
+        else:
+            print(f"⏬ Redimensionando de {self.capacity} para {new_capacity}")
+        new_data = [0] * new_capacity
+        for i in range(self.size):
+            new_data[i] = self.data[i]
+        self.data = new_data
+        self.capacity = new_capacity
 
     def __str__(self):
         return str(self.data[:self.size])
